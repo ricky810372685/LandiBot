@@ -1,0 +1,55 @@
+:root {
+  /* Palette — Light Editorial Gallery (Approved v5-pure) */
+  --bg-canvas: #F9F8F6;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F4F3F0;
+  --bg-subtle-alpha: rgba(20, 20, 19, 0.048);
+  --bg-hover-alpha: rgba(20, 20, 19, 0.085);
+  --bg-atmosphere-center: #FAF9F6;
+  --bg-atmosphere-mid: #EBE8E1;
+  --bg-atmosphere-edge: #DFDBD2;
+
+  /* Ink Hierarchy */
+  --ink-primary: #141413;
+  --ink-secondary: #5C5B58;
+  --ink-muted: #8E8C87;
+  --ink-whisper: #A2A09B;
+
+  /* Minimal Semantic Accents */
+  --accent-conflict: #A63A2B;
+  --accent-conflict-bg: #FAF0EE;
+  --accent-amber: #C48B45;
+  --accent-amber-bg: #FAF2EB;
+  --accent-amber-ink: #A65B2B;
+  --accent-ok: #3A6B4C;
+  --accent-ok-bg: #EEF5F0;
+
+  /* Map Palette */
+  --map-base: #ECEAE3;
+  --map-park: #DFE4DA;
+  --map-park-soft: #E3E7DE;
+  --map-river: #CCD8DF;
+
+  /* Typography */
+  --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Georgia", serif;
+  --font-brand: "Georgia", "Baskerville", serif;
+  --font-sans: "Inter", "PingFang SC", "Hiragino Sans GB", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii */
+  --radius-pill: 999px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 22px;
+  --radius-xl: 26px;
+  --radius-2xl: 30px;
+
+  /* Elevation */
+  --shadow-soft: 0 8px 24px rgba(20, 20, 19, 0.045);
+  --shadow-card: 0 12px 32px rgba(20, 20, 19, 0.06);
+  --shadow-elevated: 0 28px 72px rgba(20, 20, 19, 0.16);
+  --shadow-modal: 0 40px 100px rgba(18, 17, 15, 0.22), 0 6px 24px rgba(18, 17, 15, 0.08);
+
+  /* Motion */
+  --ease-gallery: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}

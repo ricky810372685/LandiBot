@@ -1,0 +1,33 @@
+.mail-panel fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.mail-panel label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+.mail-panel label .gm-input-full { flex-basis: 100%; }
+.mail-panel .gm-btn-sec, .mail-panel .gm-btn-pri {
+  flex: none;
+  height: auto;
+  min-height: 36px;
+  padding: 9px 14px;
+  white-space: normal;
+}
+.mail-panel button:disabled { opacity: .45; cursor: default; }
+.mail-panel ul { padding-left: 18px; font-size: 12px; overflow-wrap: anywhere; }
+.mail-panel li { margin-bottom: 8px; }
+.mail-panel [role="alert"] { color: #943e32; font-size: 12px; }
+.mail-panel [role="status"] { font-size: 12px; }
+.mail-modal { max-height: calc(100dvh - 48px); overflow-y: auto; }
+
+.mail-preview { font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.mail-preview details { border-top: 1px solid #deddd8; padding: 8px 0; }
+.mail-preview summary { cursor: pointer; }
+.mail-preview p { white-space: pre-line; }

@@ -1,0 +1,83 @@
+.card-photo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #e8e5de;
+}
+
+.card-photo > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-photo > .card-photo-pending {
+  opacity: 0;
+}
+
+.card-photo-fallback {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(150deg, #f5f3ee, #e7e3da);
+  color: #282723;
+}
+
+.card-photo-caption {
+  width: 100%;
+  height: 100%;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+}
+
+.card-photo-caption span {
+  font-family: var(--font-serif);
+  font-size: 22px;
+}
+
+.card-photo-caption small {
+  font-size: 11px;
+  color: #77746d;
+}
+
+.card-photo-thumbnail .card-photo-caption {
+  padding: 6px;
+  gap: 4px;
+}
+
+.card-photo-thumbnail .card-photo-caption span {
+  font-size: 12px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card-photo-thumbnail .card-photo-caption small {
+  display: none;
+}
+
+.card-photo-retry {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  z-index: 8;
+  padding: 6px 10px;
+  border-radius: 18px;
+  font-size: 11px;
+  background: #fff;
+  color: #514e47;
+}
+
+.card-photo-caption { min-width: 0; overflow-wrap: anywhere; text-align: center; }
+.card-photo-retry { white-space: normal; height: auto; }

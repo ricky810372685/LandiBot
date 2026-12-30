@@ -1,0 +1,26 @@
+.DS_Store
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+/outputs/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+.mah-project/
+*.local.json
+
+# Runtime files
+*.log
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*

@@ -1,0 +1,206 @@
+.aw-canvas {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(880px 580px at 50% 48%, rgba(226, 224, 214, 0.42) 0%, rgba(249, 248, 246, 0) 70%),
+    #F9F8F6;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 32px 48px 34px;
+  overflow: hidden;
+  color: #161513;
+}
+
+.aw-top,
+.aw-bottom {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.aw-center {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Soft organic moss & warm linen mist aura drifting behind the letters */
+.aw-mist-aura {
+  position: absolute;
+  width: 780px;
+  height: 480px;
+  border-radius: 50%;
+  background:
+    radial-gradient(360px 260px at 42% 48%, rgba(193, 204, 184, 0.36), transparent 72%),
+    radial-gradient(340px 260px at 60% 54%, rgba(224, 211, 192, 0.38), transparent 72%);
+  filter: blur(28px);
+  pointer-events: none;
+  animation: awMistDrift 5.5s ease-in-out infinite;
+  transition: opacity 420ms ease;
+}
+
+.aw-mist-aura.exhaling {
+  opacity: 0;
+}
+
+@keyframes awMistDrift {
+  0%, 100% {
+    transform: translate(-14px, 0) scale(0.97);
+    opacity: 0.85;
+  }
+  50% {
+    transform: translate(16px, -8px) scale(1.05);
+    opacity: 1;
+  }
+}
+
+/* Full-width kinetic editorial serif — letters themselves act as the living progress canvas */
+.aw-kinetic-word {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  transform: translateY(-54%);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-brand);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+}
+
+.aw-letter {
+  display: inline-block;
+  color: rgba(22, 21, 19, 0.055);
+  transform: translateY(0);
+  transition:
+    color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 520ms ease;
+}
+
+.aw-letter.done {
+  color: rgba(22, 21, 19, 0.24);
+  transform: translateY(0);
+}
+
+.aw-letter.active {
+  color: rgba(22, 21, 19, 0.88);
+  transform: translateY(-3px);
+  text-shadow: 0 18px 46px rgba(22, 21, 19, 0.09);
+}
+
+/* Right before handing off to flying cards, letters softly exhale to the exact watermark tone */
+.aw-kinetic-word.exhaling .aw-letter {
+  color: rgba(22, 21, 19, 0.05);
+  transform: translateY(0);
+  text-shadow: none;
+  transition-duration: 420ms;
+}
+
+.aw-sub-caption {
+  position: relative;
+  z-index: 4;
+  margin-top: 290px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13.5px;
+  color: #5C5B58;
+  letter-spacing: 0.16em;
+  transition: opacity 380ms ease, transform 380ms var(--ease-gallery);
+}
+
+.aw-sub-caption.exhaling {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.aw-sub-city {
+  font-family: var(--font-serif);
+  font-size: 18px;
+  color: #161513;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+}
+
+.aw-sub-sep {
+  width: 22px;
+  height: 1px;
+  background: rgba(22, 21, 19, 0.22);
+}
+
+.aw-spacer {
+  width: 140px;
+}
+
+.aw-whisper {
+  font-size: 12px;
+  color: #6B6964;
+  letter-spacing: 0.06em;
+  transition: opacity 320ms ease;
+}
+
+.aw-later-wrap {
+  width: 140px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.aw-later-pill {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(12px);
+  color: #5C5B58;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.aw-later-pill:hover {
+  background: #FFFFFF;
+  color: #161513;
+}
+
+.aw-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  max-width: calc(100% - 290px);
+}
+
+.aw-status .aw-whisper {
+  line-height: 1.6;
+}
+
+@media (max-width: 650px) {
+  .aw-canvas { padding: 22px 16px; }
+  .aw-spacer { display: none; }
+  .aw-status { max-width: none; flex-wrap: wrap; gap: 6px; }
+  .aw-later-wrap { width: auto; flex-shrink: 0; }
+}
+
+.aw-status { min-width: 0; text-align: center; flex-wrap: wrap; }
+.aw-whisper { overflow-wrap: anywhere; }
+.aw-later-pill { height: auto; min-height: 30px; white-space: normal; }
+.aw-bottom { gap: 12px; }

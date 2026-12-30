@@ -1,0 +1,460 @@
+.cf-screen {
+  width: 100%;
+  height: 100%;
+  padding: 32px 48px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #F9F8F6;
+  overflow: hidden;
+}
+
+.cf-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cf-top-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cf-trip-sub {
+  font-size: 13.5px;
+  color: #7C7A75;
+  font-weight: 500;
+}
+
+.cf-save-exit {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--bg-subtle-alpha);
+  color: var(--ink-secondary);
+  font-size: 12.5px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  transition: background 150ms ease, color 150ms ease;
+}
+
+.cf-save-exit:hover {
+  background: var(--bg-hover-alpha);
+  color: var(--ink-primary);
+}
+
+.cf-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 18px;
+}
+
+.cf-inner {
+  width: 100%;
+  max-width: 960px;
+  display: flex;
+  flex-direction: column;
+}
+
+.cf-headline {
+  font-size: 32px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.3;
+  color: var(--ink-primary);
+  white-space: pre-line;
+}
+
+.cf-headline .late {
+  color: var(--accent-conflict);
+}
+
+.cf-lock-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cf-lock-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--accent-conflict-bg);
+  color: var(--accent-conflict);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cf-lock-icon.resolved {
+  background: rgba(45, 117, 74, 0.11);
+  color: #2D754A;
+}
+
+.cf-lock-headline {
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--ink-primary);
+}
+
+.cf-sub-desc {
+  margin-top: 8px;
+  font-size: 13.5px;
+  color: #7C7A75;
+}
+
+.cf-tl {
+  margin-top: 20px;
+  padding: 14px 22px;
+  border-radius: 18px;
+  background: #FFFFFF;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.035);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.cf-tl-node {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  white-space: nowrap;
+}
+
+.cf-tl-node span.sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.cf-tl-mid {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cf-tl-line {
+  flex: 1;
+  height: 1px;
+  background: rgba(20, 20, 19, 0.12);
+}
+
+.cf-tl-time {
+  font-size: 12px;
+  color: #6E6C67;
+  white-space: nowrap;
+}
+
+.cf-tl-warn {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--accent-conflict-bg);
+  color: var(--accent-conflict);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.cf-grid-2 {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+/* Unbooked Option Card */
+.cf-opt {
+  text-align: left;
+  border-radius: 24px;
+  background: #FFFFFF;
+  overflow: hidden;
+  border: 2px solid transparent;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.045);
+  display: flex;
+  flex-direction: column;
+  transition: border-color 180ms ease, box-shadow 220ms ease, transform 180ms var(--ease-gallery);
+}
+
+.cf-opt:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 44px rgba(20, 20, 19, 0.08);
+}
+
+.cf-opt.sel {
+  border-color: var(--ink-primary);
+  box-shadow: 0 22px 52px rgba(20, 20, 19, 0.11);
+}
+
+.cf-opt-img {
+  position: relative;
+  height: 228px;
+  width: 100%;
+  overflow: hidden;
+  background: #E8E5DE;
+}
+
+.cf-opt-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cf-sel-dot {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--ink-primary);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cf-opt-body {
+  padding: 20px 24px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cf-opt-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cf-opt-name {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.cf-opt-slot {
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.cf-opt-pts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--ink-secondary);
+}
+
+.cf-opt-pts .dim {
+  color: #9A9893;
+}
+
+/* Both-Booked Card */
+.cf-b-card {
+  border-radius: 24px;
+  background: #FFFFFF;
+  overflow: hidden;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.045);
+  display: flex;
+  flex-direction: column;
+  transition: opacity 200ms ease;
+}
+
+.cf-b-card.cancelled .cf-b-img img {
+  filter: grayscale(0.65);
+  opacity: 0.65;
+}
+
+.cf-b-img {
+  position: relative;
+  height: 224px;
+  overflow: hidden;
+  background: #E8E5DE;
+}
+
+.cf-b-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cf-b-body {
+  padding: 18px 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cf-b-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.cf-b-name {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.cf-b-sub {
+  margin-top: 3px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+.cf-b-sub.updated {
+  color: #2D754A;
+  font-weight: 500;
+}
+
+.cf-b-status {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #2D754A;
+  background: rgba(45, 117, 74, 0.1);
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.cf-b-btn {
+  height: 40px;
+  border-radius: 12px;
+  background: #F4F3F0;
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  transition: background 150ms ease;
+}
+
+.cf-b-btn:hover {
+  background: #E8E6DF;
+}
+
+/* Action Row */
+.cf-act-row {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cf-act-row.end {
+  justify-content: flex-end;
+}
+
+.cf-delegate {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cf-btn-light {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: #ECEBE7;
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: background 150ms ease;
+}
+
+.cf-btn-light:hover {
+  background: #E1DFD9;
+}
+
+.cf-btn-hint {
+  font-size: 12px;
+  color: #9A9893;
+}
+
+.cf-btn-dark {
+  height: 42px;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: var(--ink-primary);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 10px 26px rgba(20, 20, 19, 0.16);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+.cf-btn-dark:hover {
+  opacity: 0.92;
+}
+
+.cf-btn-dark:active {
+  transform: scale(0.97);
+}
+
+.cf-acts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.cf-btn-dis {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: #ECEBE7;
+  color: #B5B3AE;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  cursor: not-allowed;
+}
+
+.cf-screen { overflow-y: auto; }
+.cf-top { gap: 16px; flex-wrap: wrap; }
+.cf-top-left { min-width: 0; }
+.cf-center { flex-shrink: 0; }
+.cf-opt-top,
+.cf-b-top,
+.cf-act-row,
+.cf-delegate { flex-wrap: wrap; }
+.cf-opt-name,
+.cf-b-name,
+.cf-headline,
+.cf-lock-headline { overflow-wrap: anywhere; }
+.cf-btn-light,
+.cf-btn-dark,
+.cf-b-btn,
+.cf-save-exit {
+  height: auto;
+  min-height: 38px;
+  padding-block: 10px;
+  line-height: 1.4;
+  white-space: normal;
+}
+.cf-tl { flex-wrap: wrap; }

@@ -1,0 +1,143 @@
+.bo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 360;
+  background: radial-gradient(920px 660px at 50% 48%, rgba(250, 249, 246, 0.96) 0%, rgba(237, 234, 227, 0.96) 72%, rgba(224, 220, 211, 0.97) 100%);
+  backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  pointer-events: all;
+  animation: boFadeIn 200ms ease both;
+}
+
+.bo-overlay.exiting {
+  opacity: 0;
+  transition: opacity 280ms ease;
+}
+
+@keyframes boFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Center subtle serif category title inside the orbital ring */
+.bo-center-label {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+  transition: opacity 260ms ease, transform 360ms var(--ease-gallery);
+}
+
+.bo-center-label.converge {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+.bo-cat-title {
+  font-family: var(--font-serif);
+  font-size: 38px;
+  font-weight: 400;
+  letter-spacing: 0.24em;
+  text-indent: 0.24em;
+  color: #161513;
+}
+
+.bo-sub {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  color: #7D7B76;
+}
+
+/* Orbital Ring Container (inspired by EntranceAnimationForImages circular ring) */
+.bo-ring {
+  position: absolute;
+  width: 680px;
+  height: 680px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+  transform: rotate(-18deg) scale(0.76);
+  transition: transform 980ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bo-ring.orbiting {
+  transform: rotate(92deg) scale(1);
+}
+
+.bo-ring.converge {
+  transform: rotate(156deg) scale(0.56);
+  transition: transform 440ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.bo-card {
+  position: absolute;
+  width: 146px;
+  height: 192px;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #E8E5DE;
+  box-shadow: 0 22px 48px rgba(22, 21, 19, 0.16);
+  will-change: transform, opacity;
+  opacity: 0;
+  transition:
+    transform 680ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 320ms ease;
+}
+
+.bo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.bo-card.visible {
+  opacity: 1;
+}
+
+.bo-card.converge {
+  opacity: 0;
+  transition:
+    transform 420ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 320ms ease;
+}
+
+/* Faint guide circle beneath the orbiting images */
+.bo-guide-circle {
+  position: absolute;
+  width: 610px;
+  height: 610px;
+  border-radius: 50%;
+  border: 1px solid rgba(22, 21, 19, 0.065);
+  pointer-events: none;
+  transition: opacity 320ms ease, transform 420ms ease;
+}
+
+.bo-guide-circle.converge {
+  opacity: 0;
+  transform: scale(0.72);
+}
+
+/* Keep the current deck interactive while additional cards are requested. */
+.ex-bottom .bo-overlay {
+  inset: auto auto 92px 30px;
+  width: 900px;
+  height: 900px;
+  border-radius: 50%;
+  transform-origin: left bottom;
+  transform: scale(.18);
+  pointer-events: none;
+  box-shadow: 0 20px 70px #15130c22;
+}
+.ex-bottom .bo-overlay * { pointer-events: none; }
+.ex-bottom .bo-sub { display: none; }
+.ex-bottom .bo-cat-title { font-size: 62px; }
+
+.bo-cat-title { max-width: min(80vw, 600px); overflow-wrap: anywhere; text-align: center; }

@@ -1,0 +1,229 @@
+@import './tokens.css';
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  min-width: 1120px;
+  overflow: hidden;
+  font-family: var(--font-sans);
+  color: var(--ink-primary);
+  background: var(--bg-canvas);
+  font-feature-settings: "tnum" on;
+}
+
+:is(html, body, #root):has(.nt-canvas, .aw-canvas, .ex-canvas, .gr-canvas) {
+  min-width: 0;
+}
+
+button {
+  font-family: inherit;
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  outline: none;
+}
+
+button:focus-visible {
+  outline: 1.5px solid rgba(20, 20, 19, 0.38);
+  outline-offset: 2px;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+  border-color: rgba(20, 20, 19, 0.42);
+}
+
+input,
+textarea,
+select {
+  font-family: inherit;
+  color: inherit;
+}
+
+/* Tactile fine grain overlay for atmospheric transitions */
+.editorial-grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.15;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* Shared minimal circular icon button */
+.circle-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--bg-subtle-alpha);
+  color: var(--ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 180ms ease, transform 180ms var(--ease-gallery), color 180ms ease;
+}
+
+.circle-btn:hover {
+  background: var(--bg-hover-alpha);
+}
+
+.circle-btn:active {
+  transform: scale(0.95);
+}
+
+.circle-btn:disabled {
+  opacity: 0.36;
+  pointer-events: none;
+}
+
+.circle-btn.sm {
+  width: 36px;
+  height: 36px;
+}
+
+.circle-btn.frosted {
+  background: rgba(255, 255, 255, 0.76);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.circle-btn.frosted:hover {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+.circle-btn.glass-dark {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+.circle-btn.glass-dark:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.circle-btn.active-dark {
+  background: #141413;
+  color: #FFFFFF;
+  box-shadow: 0 10px 26px rgba(20, 20, 19, 0.24);
+}
+
+.circle-btn.refresh-btn svg {
+  transition: transform 420ms var(--ease-gallery);
+}
+
+.circle-btn.refresh-btn:hover svg {
+  transform: rotate(180deg);
+}
+
+/* Scrollbars — ultra subtle */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(20, 20, 19, 0.14);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(20, 20, 19, 0.26);
+}
+
+/* Reduced motion support */
+.reduced-motion *,
+.reduced-motion *::before,
+.reduced-motion *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Quiet toast feedback */
+.landi-toast {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 900;
+  min-height: 40px;
+  padding: 10px 20px;
+  width: max-content;
+  max-width: min(92vw, 640px);
+  overflow-wrap: anywhere;
+  border-radius: 999px;
+  background: rgba(20, 20, 19, 0.92);
+  backdrop-filter: blur(12px);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 16px 40px rgba(20, 20, 19, 0.22);
+  animation: toastIn 260ms var(--ease-gallery);
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+:root:lang(en), :root:lang(fr), :root:lang(es) {
+  --font-serif: Georgia, 'Times New Roman', serif;
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+:root:lang(ja) {
+  --font-serif: 'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif JP', serif;
+  --font-sans: 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif;
+}
+
+:root:lang(ko) {
+  --font-serif: 'AppleMyungjo', 'Noto Serif KR', serif;
+  --font-sans: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+  word-break: keep-all;
+}
+
+:root:lang(zh-TW) {
+  --font-serif: 'Songti TC', 'Noto Serif TC', serif;
+  --font-sans: 'PingFang TC', 'Microsoft JhengHei', 'Noto Sans TC', sans-serif;
+}
