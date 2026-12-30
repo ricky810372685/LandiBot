@@ -39,3 +39,9 @@ Live place searches send destination queries to public map and photo services. G
 - [Web app](web/) — React interface, sample trips, and translations.
 - [Local server](server/) — Node.js API, SQLite storage, place discovery, and reminder scheduling.
 - [Photo credits](docs/photos.md) — Sources, creators, and licenses for the catalog images.
+
+## License
+
+LandiBot’s source code is available under the [MIT License](LICENSE).
+
+This license does not cover images. The original permissions and license terms apply to each image, including resized copies and thumbnails. See [Photo credits and permissions](docs/photos.md) for details.
